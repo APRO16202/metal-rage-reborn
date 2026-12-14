@@ -38,3 +38,8 @@ catalog, map graph and collision/physics handling. Combat behavior and game
 integration are not implemented or verified in this preview. The example
 catalog does not assert actual game chassis IDs. This preview has no
 redistribution license attached.
+
+## Optional server-side policy extension
+
+See [SERVER_INTEGRATION.md](SERVER_INTEGRATION.md) for the separately tested
+transport-neutral decision interface and server-local aggregate trainer.

@@ -3,3 +3,15 @@ __pycache__/
 .venv/
 .env
 *.log
+
+*.jsonl
+*.json
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.npz
+private/
+models/
+data/
