@@ -1,45 +1,35 @@
-# MR_AI
+# Practice bot framework
 
-Standalone generic practice-match NPC prototype. This is independently
-implemented source, not a port of an existing game bot or a game patch.
+A standalone Python practice NPC toolkit for MetalRage. Python 3.10 or newer.
 
-## Features
-- 26 generic bot names (AI_Alpha through AI_Zulu).
-- Bot count, automatic team balancing, explicit red/blue team selection.
-- Eight selectable roles: light, heavy, assault, sniper, fire_support,
-  repair, demolition, recon.
-- Optional explicit chassis selection using a host-supplied role catalog.
-- Graph pathfinding with blocked-node avoidance and discrete occupancy checks.
+- Generic AI_Alpha through AI_Zulu roster with bot count and team selection.
+- Eight roles and host-supplied chassis IDs.
+- Graph routing and discrete occupancy avoidance.
+- Server-side tactical intent policy and rule fallback.
+- Per-chassis top-ten-percent expert imitation with equal contributor voting.
+- Local policy training, versioned model storage, and decision requests.
 
-## Example
+## Roster example
 
 ```python
 from mr_ai import BotPool
 
-# Example identifiers only; replace with a verified host catalog.
 pool = BotPool({"sniper": (1, 2)})
-bots = pool.add(count=2, team="red", role="sniper", chassis_id=2)
-print(bots)
-pool.remove_all()
+bots = pool.add(count=2, team="auto", role="sniper", chassis_id=2)
 ```
 
-Run tests with Python 3.10 or newer:
+The example uses synthetic chassis IDs. Supply the actual chassis catalog
+through the host adapter.
+
+## Server learning
+
+See [ELITE_TRAINING.md](ELITE_TRAINING.md) for the per-chassis training
+pipeline and version-two decision interface.
+[SERVER_INTEGRATION.md](SERVER_INTEGRATION.md) describes the practice
+service contract and the version-one role policy.
+
+## Tests
 
 ```sh
 python -B -m unittest -v
 ```
-
-## Scope
-
-No conversation processing, custom player personas, accounts, telemetry,
-network connections, client files, proprietary assets, or private history
-are included. The host must provide its own authorized integration, chassis
-catalog, map graph and collision/physics handling. Combat behavior and game
-integration are not implemented or verified in this preview. The example
-catalog does not assert actual game chassis IDs. This preview has no
-redistribution license attached.
-
-## Optional server-side policy extension
-
-See [SERVER_INTEGRATION.md](SERVER_INTEGRATION.md) for the separately tested
-transport-neutral decision interface and server-local aggregate trainer.
